@@ -1,0 +1,116 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ── CSS Custom Properties ──────────────────────────────────────────────── */
+:root {
+  /* Background layers */
+  --bg-void:    #050403;
+  --bg-deep:    #0A0806;
+  --bg-surface: #130F08;
+
+  /* Gold palette */
+  --gold-500: #F7C948;
+  --gold-700: #C8961A;
+
+  /* Category colors */
+  --color-retail:   #F7C948;
+  --color-exchange: #3ABFA8;
+  --color-whale:    #E8823A;
+  --color-lost:     #5C4D2F;
+  --color-unmined:  #1E1A10;
+  --color-satoshi:  #A78BFA;
+
+  /* Typography tokens — resolved after next/font injects variables on <html> */
+  --font-display: var(--font-playfair), Georgia, serif;
+  --font-data:    var(--font-dm-mono), ui-monospace, monospace;
+  --font-body:    var(--font-dm-sans), system-ui, sans-serif;
+
+  /* Motion tokens */
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --dur-cinematic: 1200ms;
+  --dur-fast:      200ms;
+  --dur-moderate:  400ms;
+
+  /* Glassmorphism */
+  --glass-bg:     rgba(10, 8, 6, 0.65);
+  --glass-border: rgba(247, 201, 72, 0.12);
+}
+
+/* ── Base Reset ─────────────────────────────────────────────────────────── */
+@layer base {
+  *, *::before, *::after {
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    height: 100%;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    font-family: var(--font-body);
+    background-color: var(--bg-void);
+    color: rgba(255, 255, 255, 0.87);
+    min-height: 100%;
+    margin: 0;
+    overflow-x: hidden;
+  }
+
+  ::selection {
+    background-color: rgba(247, 201, 72, 0.25);
+    color: #F7C948;
+  }
+}
+
+/* ── Component Classes ──────────────────────────────────────────────────── */
+@layer components {
+  /* Glassmorphism surface */
+  .glass {
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+  }
+}
+
+/* ── Utility Classes ────────────────────────────────────────────────────── */
+@layer utilities {
+  /* Font family aliases */
+  .font-display { font-family: var(--font-display); }
+  .font-data    { font-family: var(--font-data); }
+  .font-body    { font-family: var(--font-body); }
+
+  /* Fluid hero text: 3rem → 7rem */
+  .text-hero {
+    font-size: clamp(3rem, 8vw, 7rem);
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+  }
+
+  /* Fluid section heading */
+  .text-section {
+    font-size: clamp(1.75rem, 3vw, 3rem);
+    line-height: 1.15;
+    letter-spacing: -0.01em;
+  }
+
+  /* Gold gradient text */
+  .text-gold-gradient {
+    background: linear-gradient(135deg, var(--gold-500) 0%, var(--gold-700) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  /* Eyebrow label style (DM Mono uppercase) */
+  .text-eyebrow {
+    font-family: var(--font-data);
+    font-size: 0.6875rem;
+    font-weight: 500;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+  }
+}

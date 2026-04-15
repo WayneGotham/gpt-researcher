@@ -1,21 +1,25 @@
 'use client';
 
+// Floating hero overlay — positioned over the sphere canvas.
+// Phase 3 wires in the live BTC price pill.
 export default function HeroSection() {
   return (
-    <section
+    <div
       style={{
-        position: 'relative',
-        zIndex: 20,
-        minHeight: '100vh',
-        display: 'flex',
-        flexDirection: 'column',
-        alignItems: 'center',
-        justifyContent: 'center',
-        padding: '96px 1.5rem 4rem',
+        position: 'absolute',
+        top: '50%',
+        left: '50%',
+        transform: 'translate(-50%, -50%)',
+        zIndex: 22,
         textAlign: 'center',
+        pointerEvents: 'none',
+        // Keep text out of sphere center — push slightly upward
+        marginTop: '-80px',
+        width: '100%',
+        padding: '0 1.5rem',
       }}
     >
-      {/* Eyebrow label */}
+      {/* Eyebrow */}
       <p
         style={{
           fontFamily: 'var(--font-data)',
@@ -24,7 +28,8 @@ export default function HeroSection() {
           letterSpacing: '0.2em',
           textTransform: 'uppercase',
           color: 'rgba(247, 201, 72, 0.55)',
-          margin: '0 0 1.75rem',
+          margin: '0 0 1rem',
+          animation: 'hero-fade-up 1200ms cubic-bezier(0.16,1,0.3,1) 200ms both',
         }}
       >
         21,000,000 BTC &middot; Total Supply
@@ -34,13 +39,13 @@ export default function HeroSection() {
       <h1
         style={{
           fontFamily: 'var(--font-display)',
-          fontSize: 'clamp(3rem, 8vw, 7rem)',
+          fontSize: 'clamp(2.5rem, 6vw, 6rem)',
           fontWeight: 700,
           lineHeight: 1.05,
           letterSpacing: '-0.02em',
           color: '#ffffff',
-          maxWidth: '14ch',
-          margin: '0 auto 1.5rem',
+          margin: '0 auto 1rem',
+          animation: 'hero-fade-up 1200ms cubic-bezier(0.16,1,0.3,1) 400ms both',
         }}
       >
         Bitcoin{' '}
@@ -61,115 +66,59 @@ export default function HeroSection() {
       <p
         style={{
           fontFamily: 'var(--font-data)',
-          fontSize: '0.8125rem',
+          fontSize: '0.75rem',
           fontWeight: 400,
           letterSpacing: '0.15em',
           textTransform: 'uppercase',
-          color: 'rgba(255, 255, 255, 0.4)',
-          maxWidth: '48ch',
-          margin: '0 auto 0.75rem',
+          color: 'rgba(255, 255, 255, 0.35)',
+          margin: '0 auto',
+          animation: 'hero-fade-up 1200ms cubic-bezier(0.16,1,0.3,1) 600ms both',
         }}
       >
         Every satoshi. Every wallet. All 21 million.
       </p>
 
-      <p
-        style={{
-          fontFamily: 'var(--font-body)',
-          fontSize: 'clamp(0.9375rem, 1.5vw, 1.125rem)',
-          fontWeight: 400,
-          lineHeight: 1.7,
-          color: 'rgba(255, 255, 255, 0.45)',
-          maxWidth: '52ch',
-          margin: '0 auto 3rem',
-        }}
-      >
-        An immersive 3D portrait of the entire Bitcoin supply — 19.87M mined,
-        3.7M lost forever, 1.13M yet to exist.
-      </p>
-
-      {/* Ghost CTA — functional in Phase 2 */}
+      {/* Live price pill stub — wired in Phase 3 */}
       <div
         style={{
           display: 'inline-flex',
           alignItems: 'center',
-          gap: '0.5rem',
-          padding: '0.875rem 2rem',
-          borderRadius: '8px',
-          border: '1px solid rgba(247, 201, 72, 0.3)',
-          background: 'rgba(247, 201, 72, 0.04)',
-          fontFamily: 'var(--font-body)',
-          fontSize: '0.9375rem',
+          gap: '0.375rem',
+          marginTop: '1.25rem',
+          padding: '0.3125rem 0.875rem',
+          borderRadius: '100px',
+          background: 'rgba(58, 191, 168, 0.08)',
+          border: '1px solid rgba(58, 191, 168, 0.25)',
+          fontFamily: 'var(--font-data)',
+          fontSize: '0.6875rem',
           fontWeight: 500,
-          color: '#F7C948',
-          letterSpacing: '0.01em',
-          cursor: 'default',
-          transition: 'border-color 300ms, background 300ms',
-        }}
-        role="button"
-        aria-label="Explore visualization — available in Phase 2"
-      >
-        Explore the Universe
-        <svg
-          width="16"
-          height="16"
-          viewBox="0 0 16 16"
-          fill="none"
-          aria-hidden="true"
-        >
-          <path
-            d="M3 8h10M9 4l4 4-4 4"
-            stroke="currentColor"
-            strokeWidth="1.5"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          />
-        </svg>
-      </div>
-
-      {/* Scroll indicator */}
-      <div
-        aria-hidden="true"
-        style={{
-          position: 'absolute',
-          bottom: '2.5rem',
-          left: '50%',
-          transform: 'translateX(-50%)',
-          display: 'flex',
-          flexDirection: 'column',
-          alignItems: 'center',
-          gap: '0.5rem',
+          letterSpacing: '0.06em',
+          color: 'rgba(255,255,255,0.5)',
+          animation: 'hero-fade-up 1200ms cubic-bezier(0.16,1,0.3,1) 800ms both',
         }}
       >
         <span
           style={{
-            fontFamily: 'var(--font-data)',
-            fontSize: '0.5625rem',
-            letterSpacing: '0.2em',
-            textTransform: 'uppercase',
-            color: 'rgba(255, 255, 255, 0.2)',
-          }}
-        >
-          Scroll
-        </span>
-        {/* Animated gold line */}
-        <div
-          style={{
-            width: '1px',
-            height: '40px',
-            background:
-              'linear-gradient(to bottom, rgba(247,201,72,0.5), rgba(247,201,72,0))',
-            animation: 'pulse-scroll 2s ease-in-out infinite',
+            width: '6px',
+            height: '6px',
+            borderRadius: '50%',
+            background: '#3ABFA8',
+            animation: 'live-pulse 2s ease-in-out infinite',
           }}
         />
+        BTC <span style={{ color: '#F7C948', marginLeft: '0.25rem' }}>$--,---</span>
       </div>
 
       <style>{`
-        @keyframes pulse-scroll {
-          0%, 100% { opacity: 0.4; transform: scaleY(0.8); }
-          50%       { opacity: 1;   transform: scaleY(1); }
+        @keyframes hero-fade-up {
+          from { opacity: 0; transform: translateY(12px); }
+          to   { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes live-pulse {
+          0%, 100% { opacity: 1; }
+          50%       { opacity: 0.4; }
         }
       `}</style>
-    </section>
+    </div>
   );
 }
